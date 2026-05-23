@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AMVA · Animales y Personas, Juntos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --green:       #5D9B6B;
+  --green-mid:   #7AB589;
+  --green-light: #A8C9A0;
+  --green-pale:  #EFF6ED;
+  --beige:       #FAF7F2;
+  --beige-mid:   #F2EAE0;
+  --beige-dark:  #E8DDD1;
+  --orange:      #E8945A;
+  --orange-dark: #C97A44;
+  --orange-light:#FEF0E7;
+  --navy:        #2A3828;
+  --text-med:    #5A7060;
+  --text-light:  #8EA492;
+  --white:       #fff;
+  --r:           22px;
+  --r-sm:        14px;
+  --sh-soft:     0 4px 24px rgba(93,155,107,.13);
+  --sh-card:     0 8px 36px rgba(0,0,0,.09);
+  --sh-lg:       0 20px 60px rgba(0,0,0,.14);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--beige);color:var(--navy);line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ═══════ SCROLL REVEAL ═══════ */
+[data-reveal]{
+  opacity:0;transform:translateY(32px);
+  transition:opacity .65s ease,transform .65s ease;
+}
+[data-reveal].revealed{opacity:1;transform:none;}
+[data-reveal="left"]{transform:translateX(-32px);}
+[data-reveal="right"]{transform:translateX(32px);}
+[data-reveal="left"].revealed,[data-reveal="right"].revealed{transform:none;}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(93,155,107,.1);
+  padding:0 6%;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 20px rgba(0,0,0,.08);}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.35rem;font-weight:900;
+  color:var(--navy);text-decoration:none;white-space:nowrap;
+}
+.logo-icon{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.logo em{font-style:normal;color:var(--green);}
+.nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+.nav-links a{
+  text-decoration:none;color:var(--text-med);
+  font-weight:600;font-size:.91rem;transition:color .2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;
+  background:var(--green);border-radius:2px;transition:width .25s;
+}
+.nav-links a:hover{color:var(--green);}
+.nav-links a:hover::after{width:100%;}
+.btn-nav{
+  background:var(--green)!important;color:white!important;
+  padding:9px 22px;border-radius:50px;
+  font-weight:700!important;font-size:.89rem!important;
+  box-shadow:0 3px 12px rgba(93,155,107,.32);
+  transition:background .2s,transform .2s!important;
+}
+.btn-nav:hover{background:#4A8559!important;transform:translateY(-1px)!important;}
+.btn-nav::after{display:none!important;}
+/* hamburger */
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--navy);border-radius:2px;transition:all .3s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.nav-mobile{
+  display:none;
+  position:fixed;
+  top:68px;left:0;right:0;
+  background:white;
+  z-index:850;
+  padding:1rem 6% 1.5rem;
+  flex-direction:column;
+  gap:0;
+  border-top:1px solid var(--beige-dark);
+  box-shadow:0 12px 32px rgba(0,0,0,.13);
+  max-height:calc(100vh - 68px);
+  overflow-y:auto;
+  transform:translateY(-8px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.nav-mobile.open{
+  display:flex;
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:all;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
+.nav-mobile a{
+  text-decoration:none;color:var(--navy);font-weight:600;font-size:1rem;
+  padding:.85rem 0;
+  border-bottom:1px solid var(--beige-mid);
+  display:flex;align-items:center;gap:.6rem;
+  transition:color .18s;
+}
+.nav-mobile a:last-of-type{border-bottom:none;}
+.nav-mobile a:hover{color:var(--green);}
+.nav-mobile .btn-nav-m{
+  margin-top:1rem;background:var(--green);color:white!important;
+  padding:14px;border-radius:var(--r-sm);text-align:center;
+  font-weight:800;font-size:.97rem;border-bottom:none;
+  box-shadow:0 4px 14px rgba(93,155,107,.32);
+  border-radius:50px;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{
+  min-height:92vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:4rem;
+  padding:4rem 8% 3.5rem;
+  background:linear-gradient(140deg,var(--beige) 0%,#E4F1E6 55%,var(--green-pale) 100%);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  bottom:-200px;left:-200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(168,201,160,.18) 0%,transparent 65%);
+  border-radius:50%;pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  top:-150px;right:-150px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(168,201,160,.22) 0%,transparent 65%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--orange-light);color:var(--orange-dark);
+  padding:6px 16px;border-radius:50px;
+  font-size:.82rem;font-weight:700;margin-bottom:1.5rem;
+  box-shadow:0 2px 8px rgba(232,148,90,.18);
+}
+.hero h1{
+  font-size:clamp(2.2rem,4vw,3.6rem);
+  line-height:1.1;font-weight:900;
+  color:var(--navy);margin-bottom:1.4rem;
+  letter-spacing:-.02em;
+}
+.hero h1 em{font-style:normal;color:var(--green);}
+.hero p{
+  font-size:1.1rem;color:var(--text-med);
+  max-width:480px;line-height:1.78;margin-bottom:2.2rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--green);color:white;
+  padding:13px 28px;border-radius:50px;
+  font-size:.97rem;font-weight:700;border:none;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:7px;
+  transition:all .25s;font-family:inherit;
+  box-shadow:0 5px 18px rgba(93,155,107,.38);
+}
+.btn-primary:hover{background:#4A8559;transform:translateY(-2px);box-shadow:0 8px 24px rgba(93,155,107,.45);}
+.btn-secondary{
+  background:white;color:var(--navy);
+  padding:13px 28px;border-radius:50px;
+  font-size:.97rem;font-weight:700;
+  border:2px solid var(--beige-dark);cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:7px;
+  transition:all .25s;font-family:inherit;
+}
+.btn-secondary:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);}
+.hero-stats{
+  display:flex;gap:2.5rem;
+  margin-top:2.8rem;padding-top:2rem;
+  border-top:1px solid rgba(93,155,107,.2);
+}
+.stat-num{font-size:2rem;font-weight:900;color:var(--navy);}
+.stat-lbl{font-size:.74rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.07em;margin-top:1px;}
+/* Hero image */
+.hero-img-col{position:relative;z-index:1;}
+.hero-img-wrap{
+  border-radius:28px;overflow:hidden;
+  box-shadow:var(--sh-lg);aspect-ratio:4/3;position:relative;
+}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-float{
+  position:absolute;background:white;
+  border-radius:16px;padding:11px 15px;
+  box-shadow:var(--sh-card);
+  display:flex;align-items:center;gap:10px;
+  animation:floatBob 3s ease-in-out infinite;
+}
+.hero-float-1{top:-16px;left:-16px;animation-delay:0s;}
+.hero-float-2{bottom:-16px;right:-16px;animation-delay:1.5s;}
+@keyframes floatBob{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+.float-ic{font-size:1.5rem;}
+.float-lbl{font-size:.72rem;color:var(--text-light);}
+.float-val{font-size:.86rem;font-weight:700;color:var(--navy);}
+
+/* ═══════════════════════════════════════════
+   SHARED
+═══════════════════════════════════════════ */
+section{padding:5.5rem 8%;}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green-pale);color:var(--green);
+  padding:5px 15px;border-radius:50px;
+  font-size:.76rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;
+}
+.sec-title{
+  font-size:clamp(1.9rem,3vw,2.8rem);
+  font-weight:900;color:var(--navy);
+  line-height:1.15;margin-bottom:.9rem;
+  letter-spacing:-.02em;
+}
+.sec-sub{
+  font-size:1.02rem;color:var(--text-med);
+  max-width:580px;line-height:1.74;
+}
+
+/* ═══════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════ */
+.how-sec{background:white;}
+.how-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;margin-top:3.5rem;
+  position:relative;
+}
+.how-grid::before{
+  content:'';position:absolute;
+  top:44px;left:calc(16.66% + 20px);
+  width:calc(66.66% - 40px);height:2px;
+  background:linear-gradient(90deg,var(--green-light),var(--green-light));
+  background-size:12px 2px;
+  background-repeat:repeat-x;
+  opacity:.4;
+}
+.how-card{
+  text-align:center;padding:2rem 1.5rem;
+  border-radius:var(--r);background:var(--beige);
+  border:1px solid rgba(93,155,107,.08);
+  transition:transform .3s,box-shadow .3s;
+}
+.how-card:hover{transform:translateY(-5px);box-shadow:var(--sh-soft);}
+.how-num{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--green);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:900;
+  margin:0 auto 1.2rem;
+  box-shadow:0 4px 14px rgba(93,155,107,.35);
+}
+.how-ic{font-size:2.2rem;margin-bottom:.8rem;}
+.how-card h3{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:.5rem;}
+.how-card p{font-size:.88rem;color:var(--text-med);line-height:1.68;}
+
+/* ═══════════════════════════════════════════
+   IMPACT BAND
+═══════════════════════════════════════════ */
+.impact-band{
+  background:linear-gradient(135deg,var(--green) 0%,#4A8559 100%);
+  padding:3.5rem 8%;
+}
+.impact-inner{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;text-align:center;
+}
+.impact-item{}
+.impact-num{
+  font-size:2.6rem;font-weight:900;color:white;
+  line-height:1;margin-bottom:.4rem;
+}
+.impact-lbl{
+  font-size:.78rem;color:rgba(255,255,255,.7);
+  text-transform:uppercase;letter-spacing:.07em;font-weight:700;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMALS
+═══════════════════════════════════════════ */
+.animals-sec{background:white;}
+.filters-wrap{
+  display:flex;gap:.6rem;flex-wrap:wrap;
+  margin:2.5rem 0 3rem;align-items:center;
+}
+.filter-sep{width:1px;height:26px;background:var(--beige-dark);margin:0 .15rem;}
+.filter-btn{
+  padding:8px 18px;border-radius:50px;
+  border:2px solid var(--beige-dark);background:var(--beige);
+  color:var(--text-med);font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.filter-btn:hover,.filter-btn.active{
+  border-color:var(--green);background:var(--green);color:white;
+}
+.animals-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:2rem;
+}
+.animal-card{
+  background:var(--beige);border-radius:var(--r);
+  overflow:hidden;border:1px solid rgba(93,155,107,.08);
+  box-shadow:var(--sh-soft);
+  transition:transform .3s,box-shadow .3s;
+}
+.animal-card:hover{transform:translateY(-7px);box-shadow:0 22px 55px rgba(93,155,107,.22);}
+.card-img-wrap{position:relative;overflow:hidden;height:218px;}
+.card-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.animal-card:hover .card-img{transform:scale(1.04);}
+.card-available{
+  position:absolute;top:12px;right:12px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-radius:50px;padding:4px 12px;
+  font-size:.75rem;font-weight:700;color:var(--green);
+}
+.card-body{padding:1.5rem;}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;}
+.card-name{font-size:1.4rem;font-weight:900;color:var(--navy);}
+.card-age{font-size:.82rem;color:var(--text-light);margin-top:1px;}
+.type-badge{padding:4px 12px;border-radius:50px;font-size:.76rem;font-weight:700;}
+.badge-dog{background:#E6F0E7;color:#3E7048;}
+.badge-cat{background:#FEF0E7;color:#B86D35;}
+.card-traits{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.trait{
+  padding:4px 11px;background:white;border-radius:50px;
+  font-size:.77rem;font-weight:600;color:var(--text-med);
+  border:1px solid var(--beige-dark);
+}
+.card-info{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:.75rem;padding:.9rem;background:white;
+  border-radius:var(--r-sm);margin-bottom:1rem;
+}
+.info-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-light);font-weight:700;}
+.info-val{font-size:.84rem;color:var(--navy);font-weight:600;margin-top:2px;}
+.energy-dots{display:flex;gap:3px;margin-top:4px;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--beige-dark);}
+.dot.on{background:var(--orange);}
+.kids-yes{color:var(--green);font-weight:700;font-size:.84rem;}
+.kids-no{color:#D97070;font-weight:700;font-size:.84rem;}
+/* hours */
+.hours-box{
+  background:var(--green-pale);border-radius:var(--r-sm);
+  padding:.85rem 1rem;margin-bottom:1rem;
+}
+.hours-ttl{
+  font-size:.73rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--green);margin-bottom:.6rem;
+}
+.hour-row{
+  display:flex;justify-content:space-between;
+  align-items:center;font-size:.84rem;margin-bottom:.3rem;
+}
+.hour-day{color:var(--text-med);font-weight:600;}
+.hour-tag{
+  background:white;padding:2px 10px;border-radius:50px;
+  font-size:.74rem;font-weight:700;color:var(--green);
+}
+.hour-tag.avail{color:var(--green-mid);}
+.btn-add{
+  display:inline-flex;align-items:center;gap:5px;
+  background:none;border:2px dashed var(--green-light);
+  color:var(--green);padding:5px 12px;border-radius:50px;
+  font-size:.78rem;font-weight:700;cursor:pointer;
+  margin-top:.5rem;transition:all .2s;font-family:inherit;
+}
+.btn-add:hover{background:var(--green);color:white;border-style:solid;}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.btn-res{
+  background:var(--green);color:white;border:none;
+  padding:11px;border-radius:var(--r-sm);
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:all .2s;font-family:inherit;
+}
+.btn-res:hover{background:#4A8559;transform:translateY(-1px);}
+.btn-ado{
+  background:white;color:var(--orange);
+  border:2px solid var(--orange);padding:11px;
+  border-radius:var(--r-sm);
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:all .2s;font-family:inherit;
+}
+.btn-ado:hover{background:var(--orange);color:white;transform:translateY(-1px);}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+.test-sec{background:var(--green-pale);}
+.test-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:1.5rem;margin-top:2.8rem;
+}
+.test-card{
+  background:white;border-radius:var(--r);
+  padding:1.8rem;box-shadow:var(--sh-soft);
+  transition:transform .3s;
+}
+.test-card:hover{transform:translateY(-4px);}
+.test-stars{color:#FFB240;font-size:1rem;margin-bottom:.6rem;}
+.test-quot{font-size:2.2rem;color:var(--green-light);line-height:1;margin-bottom:.2rem;}
+.test-text{
+  font-size:.92rem;color:var(--text-med);
+  line-height:1.74;font-style:italic;margin-bottom:1.2rem;
+}
+.test-author{display:flex;align-items:center;gap:.7rem;}
+.test-av{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--green-pale);
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+}
+.test-name{font-weight:800;font-size:.88rem;color:var(--navy);}
+.test-role{font-size:.77rem;color:var(--text-light);}
+
+/* ═══════════════════════════════════════════
+   DONATION
+═══════════════════════════════════════════ */
+.donate-sec{
+  background:linear-gradient(140deg,#1E2E22 0%,#2A3828 100%);
+  position:relative;overflow:hidden;
+}
+.donate-sec::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(93,155,107,.15) 0%,transparent 65%);
+  border-radius:50%;pointer-events:none;
+}
+.donate-sec .sec-tag{background:rgba(93,155,107,.2);color:var(--green-light);}
+.donate-sec .sec-title{color:white;}
+.donate-sec .sec-sub{color:rgba(255,255,255,.55);}
+.donate-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:start;margin-top:3rem;
+}
+/* impact cards */
+.donate-impacts{display:flex;flex-direction:column;gap:1rem;}
+.impact-card{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r-sm);padding:1.2rem 1.4rem;
+  display:flex;align-items:center;gap:1rem;
+  transition:background .3s,border-color .3s;
+  cursor:default;
+}
+.impact-card.active-impact{
+  background:rgba(93,155,107,.25);
+  border-color:rgba(93,155,107,.5);
+}
+.impact-card:hover{background:rgba(93,155,107,.18);}
+.impact-amount{
+  font-size:1.5rem;font-weight:900;color:white;
+  min-width:54px;
+}
+.impact-desc{}
+.impact-desc strong{font-size:.9rem;color:white;font-weight:700;display:block;margin-bottom:2px;}
+.impact-desc span{font-size:.8rem;color:rgba(255,255,255,.5);}
+/* progress */
+.donate-progress{margin-top:2rem;}
+.progress-hd{
+  display:flex;justify-content:space-between;
+  margin-bottom:.6rem;
+}
+.progress-lbl{font-size:.82rem;color:rgba(255,255,255,.55);font-weight:600;}
+.progress-num{font-size:.82rem;color:white;font-weight:700;}
+.progress-bar{
+  height:8px;background:rgba(255,255,255,.1);
+  border-radius:50px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;border-radius:50px;
+  background:linear-gradient(90deg,var(--green),var(--green-light));
+  transition:width 1.5s cubic-bezier(.4,0,.2,1);
+  width:0;
+}
+.progress-msg{font-size:.8rem;color:rgba(255,255,255,.45);margin-top:.5rem;}
+/* donate form card */
+.donate-form-card{
+  background:white;border-radius:var(--r);
+  padding:2.4rem;box-shadow:var(--sh-lg);
+  position:relative;z-index:1;
+}
+.donate-form-card h3{font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:.4rem;}
+.donate-form-card p{font-size:.88rem;color:var(--text-med);margin-bottom:1.5rem;}
+/* toggle */
+.freq-toggle{
+  display:flex;background:var(--beige);
+  border-radius:50px;padding:4px;
+  margin-bottom:1.5rem;
+}
+.freq-btn{
+  flex:1;padding:9px;border-radius:50px;border:none;
+  background:none;font-family:inherit;
+  font-size:.88rem;font-weight:700;color:var(--text-med);
+  cursor:pointer;transition:all .25s;
+}
+.freq-btn.active{
+  background:white;color:var(--navy);
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+/* amounts */
+.amounts-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:.6rem;margin-bottom:1rem;
+}
+.amount-btn{
+  padding:12px 8px;border-radius:var(--r-sm);
+  border:2px solid var(--beige-dark);background:var(--beige);
+  font-family:inherit;font-size:.95rem;font-weight:800;
+  color:var(--navy);cursor:pointer;transition:all .2s;
+  text-align:center;
+}
+.amount-btn:hover,.amount-btn.selected{
+  border-color:var(--green);background:var(--green-pale);color:var(--green);
+}
+.custom-amount-wrap{
+  position:relative;margin-bottom:1.3rem;
+}
+.custom-symbol{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-weight:700;color:var(--text-med);font-size:.95rem;
+}
+.custom-input{
+  width:100%;padding:11px 15px 11px 28px;
+  border:2px solid var(--beige-dark);border-radius:var(--r-sm);
+  font-family:inherit;font-size:.93rem;color:var(--navy);
+  background:var(--beige);transition:border-color .2s,background .2s;
+}
+.custom-input:focus{outline:none;border-color:var(--green);background:white;}
+.donation-impact-hint{
+  background:var(--green-pale);border-radius:var(--r-sm);
+  padding:.9rem 1.1rem;margin-bottom:1.3rem;
+  font-size:.86rem;color:var(--green);font-weight:600;
+  display:flex;align-items:center;gap:.5rem;
+  min-height:44px;
+}
+.btn-donate{
+  width:100%;background:linear-gradient(135deg,var(--orange),#D4773C);
+  color:white;border:none;padding:15px;
+  border-radius:var(--r-sm);font-family:inherit;
+  font-size:1rem;font-weight:800;cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 5px 18px rgba(232,148,90,.4);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-donate:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,148,90,.5);}
+.donate-note{
+  text-align:center;font-size:.76rem;color:var(--text-light);
+  margin-top:.8rem;display:flex;align-items:center;justify-content:center;gap:4px;
+}
+
+/* ═══════════════════════════════════════════
+   ADOPTION
+═══════════════════════════════════════════ */
+.adopt-sec{
+  background:linear-gradient(140deg,var(--beige) 0%,var(--orange-light) 100%);
+}
+.adopt-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;margin-top:3rem;
+}
+.adopt-steps{display:flex;flex-direction:column;gap:1.4rem;}
+.step{display:flex;gap:1rem;align-items:flex-start;}
+.step-n{
+  width:42px;height:42px;min-width:42px;border-radius:50%;
+  background:var(--orange);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.92rem;
+  box-shadow:0 3px 10px rgba(232,148,90,.35);
+}
+.step h4{font-size:.97rem;font-weight:800;color:var(--navy);margin-bottom:.2rem;}
+.step p{font-size:.86rem;color:var(--text-med);line-height:1.62;}
+.form-card{
+  background:white;border-radius:var(--r);
+  padding:2.4rem;box-shadow:var(--sh-card);
+}
+.form-card h3{font-size:1.25rem;font-weight:900;color:var(--navy);margin-bottom:1.4rem;}
+.form-group{margin-bottom:1.1rem;}
+.form-lbl{
+  display:block;font-size:.78rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.05em;
+  color:var(--navy);margin-bottom:.42rem;
+}
+.form-input,.form-select,.form-ta{
+  width:100%;padding:11px 15px;
+  border:2px solid var(--beige-dark);border-radius:var(--r-sm);
+  font-size:.92rem;color:var(--navy);background:var(--beige);
+  transition:border-color .2s,background .2s;font-family:inherit;
+}
+.form-input:focus,.form-select:focus,.form-ta:focus{
+  outline:none;border-color:var(--green);background:white;
+}
+.form-ta{resize:vertical;min-height:108px;}
+.btn-submit{
+  width:100%;background:var(--orange);color:white;border:none;
+  padding:14px;border-radius:var(--r-sm);
+  font-size:.97rem;font-weight:800;cursor:pointer;
+  transition:all .25s;font-family:inherit;
+  box-shadow:0 4px 16px rgba(232,148,90,.35);
+}
+.btn-submit:hover{background:var(--orange-dark);transform:translateY(-2px);}
+
+/* ═══════════════════════════════════════════
+   VOLUNTEER BAND
+═══════════════════════════════════════════ */
+.vol-band{
+  background:var(--orange);
+  padding:3.5rem 8%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;
+}
+.vol-band h2{
+  font-size:clamp(1.5rem,2.5vw,2.2rem);
+  font-weight:900;color:white;line-height:1.2;
+  max-width:520px;
+}
+.vol-band p{font-size:.95rem;color:rgba(255,255,255,.75);margin-top:.5rem;max-width:480px;}
+.btn-vol{
+  background:white;color:var(--orange);
+  padding:14px 32px;border-radius:50px;
+  font-size:.97rem;font-weight:800;border:none;cursor:pointer;
+  text-decoration:none;white-space:nowrap;
+  font-family:inherit;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+  transition:all .25s;display:inline-block;
+}
+.btn-vol:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about-sec{background:var(--navy);}
+.about-sec .sec-tag{background:rgba(93,155,107,.2);color:var(--green-light);}
+.about-sec .sec-title{color:white;}
+.about-sec .sec-sub{color:rgba(255,255,255,.5);}
+.about-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.4rem;margin-top:3rem;
+}
+.about-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r);padding:1.8rem;
+  transition:background .3s,transform .3s;
+}
+.about-card:hover{background:rgba(93,155,107,.18);transform:translateY(-4px);}
+.about-ic{font-size:2.2rem;margin-bottom:.9rem;}
+.about-card h3{font-size:1rem;font-weight:800;color:white;margin-bottom:.42rem;}
+.about-card p{font-size:.86rem;color:rgba(255,255,255,.5);line-height:1.65;}
+
+/* ═══════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════ */
+.faq-sec{background:var(--beige-mid);}
+.faq-list{max-width:780px;margin:2.5rem auto 0;display:flex;flex-direction:column;gap:.8rem;}
+.faq-item{
+  background:white;border-radius:var(--r-sm);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+  overflow:hidden;
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 1.5rem;cursor:pointer;
+  font-weight:700;font-size:.97rem;color:var(--navy);
+  user-select:none;gap:.5rem;
+}
+.faq-q:hover{background:var(--beige);}
+.faq-arrow{
+  min-width:24px;height:24px;border-radius:50%;
+  background:var(--green-pale);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;transition:transform .3s;color:var(--green);font-weight:900;
+}
+.faq-item.open .faq-arrow{transform:rotate(180deg);}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease,padding .35s ease;
+  padding:0 1.5rem;
+  font-size:.9rem;color:var(--text-med);line-height:1.72;
+}
+.faq-item.open .faq-a{max-height:200px;padding:.2rem 1.5rem 1.3rem;}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--beige);padding:4.5rem 8% 2.5rem;border-top:1px solid var(--beige-dark);}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand p{
+  font-size:.87rem;color:var(--text-med);
+  line-height:1.74;max-width:280px;margin-top:.9rem;
+}
+.footer-col h4{
+  font-size:.78rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--navy);margin-bottom:1rem;
+}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.f-links a{
+  text-decoration:none;color:var(--text-med);
+  font-size:.87rem;transition:color .2s;
+}
+.f-links a:hover{color:var(--green);}
+/* newsletter */
+.newsletter h4{
+  font-size:.78rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--navy);margin-bottom:.6rem;
+}
+.newsletter p{font-size:.82rem;color:var(--text-med);margin-bottom:1rem;line-height:1.6;}
+.newsletter-form{display:flex;gap:.5rem;}
+.newsletter-input{
+  flex:1;padding:10px 14px;border:2px solid var(--beige-dark);
+  border-radius:var(--r-sm);font-family:inherit;font-size:.86rem;
+  background:white;color:var(--navy);transition:border-color .2s;
+}
+.newsletter-input:focus{outline:none;border-color:var(--green);}
+.btn-newsletter{
+  background:var(--green);color:white;border:none;
+  padding:10px 16px;border-radius:var(--r-sm);
+  font-family:inherit;font-weight:700;font-size:.86rem;
+  cursor:pointer;white-space:nowrap;transition:background .2s;
+}
+.btn-newsletter:hover{background:#4A8559;}
+.footer-bottom{
+  border-top:1px solid var(--beige-dark);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.82rem;color:var(--text-light);
+}
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  z-index:2000;display:flex;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:white;border-radius:var(--r);
+  padding:2.4rem;max-width:480px;width:100%;
+  transform:translateY(28px);transition:transform .3s;
+  max-height:92vh;overflow-y:auto;
+}
+.overlay.open .modal{transform:translateY(0);}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;}
+.modal-title{font-size:1.2rem;font-weight:900;color:var(--navy);}
+.modal-close{
+  background:var(--beige);border:none;width:32px;height:32px;
+  border-radius:50%;cursor:pointer;font-size:.92rem;
+  color:var(--text-med);transition:background .2s;font-family:inherit;
+}
+.modal-close:hover{background:var(--beige-dark);}
+
+/* ═══════════════════════════════════════════
+   FLOATING DONATE BUTTON
+═══════════════════════════════════════════ */
+.float-donate{
+  position:fixed;bottom:2rem;right:2rem;
+  background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+  color:white;border:none;padding:14px 22px;border-radius:50px;
+  font-family:inherit;font-size:.9rem;font-weight:800;
+  cursor:pointer;z-index:800;
+  box-shadow:0 6px 20px rgba(232,148,90,.5);
+  display:flex;align-items:center;gap:7px;
+  transition:all .3s;
+  opacity:0;transform:translateY(20px);pointer-events:none;
+}
+.float-donate.visible{opacity:1;transform:none;pointer-events:all;}
+.float-donate:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,148,90,.6);}
+
+/* ═══════════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════════ */
+.back-top{
+  position:fixed;bottom:2rem;left:2rem;
+  width:44px;height:44px;border-radius:50%;
+  background:white;border:2px solid var(--beige-dark);
+  color:var(--text-med);cursor:pointer;z-index:800;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .3s;
+  opacity:0;transform:translateY(20px);pointer-events:none;
+  box-shadow:var(--sh-soft);
+}
+.back-top.visible{opacity:1;transform:none;pointer-events:all;}
+.back-top:hover{background:var(--green);color:white;border-color:var(--green);}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:5rem;right:2rem;
+  background:var(--navy);color:white;
+  padding:1rem 1.4rem;border-radius:var(--r-sm);
+  font-size:.87rem;font-weight:600;z-index:3000;
+  transform:translateY(100px);opacity:0;transition:all .35s;
+  max-width:320px;box-shadow:0 8px 28px rgba(0,0,0,.25);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .donate-grid{grid-template-columns:1fr;gap:3rem;}
+  .donate-impacts{flex-direction:row;flex-wrap:wrap;}
+  .impact-card{flex:1;min-width:200px;}
+}
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:3rem 6%;}
+  .hero p,.hero-btns{margin-left:auto;margin-right:auto;}
+  .hero-btns{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-img-col{display:none;}
+  .how-grid{grid-template-columns:1fr;gap:1.5rem;}
+  .how-grid::before{display:none;}
+  .impact-inner{grid-template-columns:repeat(2,1fr);}
+  .adopt-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .vol-band{flex-direction:column;text-align:center;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:680px){
+  nav{padding:0 5%;}
+  section{padding:3.5rem 5%;}
+  .animals-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .card-actions{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center;}
+  .impact-inner{grid-template-columns:repeat(2,1fr);}
+  .amounts-grid{grid-template-columns:repeat(2,1fr);}
+  .float-donate{bottom:1.5rem;right:1.5rem;}
+  .back-top{bottom:1.5rem;left:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <a href="#inicio" class="logo">
+    <div class="logo-icon">🐾</div>
+    <em>AMVA</em>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#convivencias">Convivencias</a></li>
+    <li><a href="#donaciones">Donar</a></li>
+    <li><a href="#adopcion">Adopción</a></li>
+    <li><a href="#nosotros">Sobre nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#convivencias" class="btn-nav">Quiero conocerlos 🐶</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<nav class="nav-mobile" id="nav-mobile">
+  <a href="#inicio" onclick="closeMobile()">Inicio</a>
+  <a href="#convivencias" onclick="closeMobile()">Convivencias</a>
+  <a href="#donaciones" onclick="closeMobile()">Donar</a>
+  <a href="#adopcion" onclick="closeMobile()">Adopción</a>
+  <a href="#nosotros" onclick="closeMobile()">Sobre nosotros</a>
+  <a href="#contacto" onclick="closeMobile()">Contacto</a>
+  <a href="#convivencias" class="btn-nav-m" onclick="closeMobile()">Quiero conocerlos 🐶</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="inicio">
+  <div class="hero-content" data-reveal>
+    <div class="hero-badge">🌿 Servicio 100 % gratuito · Hospitales, casas y centros</div>
+    <h1>Nosotros les cuidamos<br>y tú <em>disfrutas</em></h1>
+    <p>Llevamos animales rescatados a personas y niños para compartir tiempo, compañía y felicidad de forma totalmente gratuita.</p>
+    <div class="hero-btns">
+      <a href="#convivencias" class="btn-primary">Ver los animales 🐾</a>
+      <a href="#nosotros" class="btn-secondary">Cómo funciona →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" data-count="127">0</div>
+        <div class="stat-lbl">Animales rescatados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="840">0</div>
+        <div class="stat-lbl">Horas compartidas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="63">0</div>
+        <div class="stat-lbl">Adopciones felices</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-img-col" data-reveal="right">
+    <div class="hero-img-wrap" style="position:relative;">
+      <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=700&h=520&fit=crop&auto=format" alt="Perro y gato juntos"/>
+      <div class="hero-float hero-float-1">
+        <div class="float-ic">🏥</div>
+        <div>
+          <div class="float-lbl">Próxima visita</div>
+          <div class="float-val">Hospital La Paz · Mañana</div>
+        </div>
+      </div>
+      <div class="hero-float hero-float-2">
+        <div class="float-ic">❤️</div>
+        <div>
+          <div class="float-lbl">Esta semana</div>
+          <div class="float-val">12 convivencias activas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-sec">
+  <div data-reveal>
+    <div class="sec-tag">✨ El proceso</div>
+    <h2 class="sec-title">Simple, gratuito y lleno de amor</h2>
+    <p class="sec-sub">En tres pasos puedes pasar tiempo con uno de nuestros animales o darle un hogar definitivo.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-card" data-reveal>
+      <div class="how-num">1</div>
+      <div class="how-ic">🔍</div>
+      <h3>Elige tu compañero</h3>
+      <p>Explora los perfiles de nuestros animales, filtra por personalidad y descubre con cuál conectas más.</p>
+    </div>
+    <div class="how-card" data-reveal>
+      <div class="how-num">2</div>
+      <div class="how-ic">📅</div>
+      <h3>Reserva tus horas</h3>
+      <p>Selecciona el día y la duración. Podemos ir a tu casa, al hospital o al centro. Todo totalmente gratis.</p>
+    </div>
+    <div class="how-card" data-reveal>
+      <div class="how-num">3</div>
+      <div class="how-ic">🏠</div>
+      <h3>Adopta si te enamoras</h3>
+      <p>Si tras las visitas sientes que ese animal es el tuyo, puedes iniciar el proceso de adopción responsable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT BAND ═══ -->
+<div class="impact-band">
+  <div class="impact-inner">
+    <div class="impact-item" data-reveal>
+      <div class="impact-num" data-count="127">0</div>
+      <div class="impact-lbl">🐾 Animales rescatados</div>
+    </div>
+    <div class="impact-item" data-reveal>
+      <div class="impact-num" data-count="840">0+</div>
+      <div class="impact-lbl">🕐 Horas compartidas</div>
+    </div>
+    <div class="impact-item" data-reveal>
+      <div class="impact-num" data-count="63">0</div>
+      <div class="impact-lbl">🏠 Adopciones felices</div>
+    </div>
+    <div class="impact-item" data-reveal>
+      <div class="impact-num" data-count="24">0</div>
+      <div class="impact-lbl">🏥 Centros colaboradores</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ANIMALS ═══ -->
+<section class="animals-sec" id="convivencias">
+  <div data-reveal>
+    <div class="sec-tag">🐾 Nuestros animales</div>
+    <h2 class="sec-title">Pasa más tiempo con tu mejor amigo</h2>
+    <p class="sec-sub">Conoce a nuestros rescatados y reserva horas con ellos. Cada momento que compartes les hace más felices — y a ti también.</p>
+  </div>
+  <div class="filters-wrap">
+    <button class="filter-btn active" data-f="all">Todos</button>
+    <button class="filter-btn" data-f="dog">🐶 Perros</button>
+    <button class="filter-btn" data-f="cat">🐱 Gatos</button>
+    <div class="filter-sep"></div>
+    <button class="filter-btn" data-f="tranquilo">😌 Tranquilos</button>
+    <button class="filter-btn" data-f="jugueton">🎾 Juguetones</button>
+    <div class="filter-sep"></div>
+    <button class="filter-btn" data-f="kids">👶 Con niños</button>
+  </div>
+  <div class="animals-grid" id="animals-grid"></div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="test-sec">
+  <div data-reveal>
+    <div class="sec-tag">💬 Experiencias reales</div>
+    <h2 class="sec-title">Lo que dicen las familias</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card" data-reveal>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quot">"</div>
+      <p class="test-text">Mi hijo llevaba semanas en el hospital y la visita de Luna fue lo primero que le hizo sonreír de verdad. No tengo palabras para agradecer esto.</p>
+      <div class="test-author">
+        <div class="test-av">👩</div>
+        <div>
+          <div class="test-name">María García</div>
+          <div class="test-role">Madre · Hospital Infantil La Paz</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card" data-reveal>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quot">"</div>
+      <p class="test-text">Empezamos con visitas de una hora y ahora Tobi vive con nosotros. La convivencia previa lo hizo todo muchísimo más natural para toda la familia.</p>
+      <div class="test-author">
+        <div class="test-av">👨‍👩‍👧</div>
+        <div>
+          <div class="test-name">Familia Rodríguez</div>
+          <div class="test-role">Adoptaron a Tobi en marzo · Madrid</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card" data-reveal>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quot">"</div>
+      <p class="test-text">Estaba pasando por un momento muy difícil y pasar tiempo con Mochi los jueves se convirtió en lo que más esperaba cada semana. Me salvó.</p>
+      <div class="test-author">
+        <div class="test-av">👩‍🦰</div>
+        <div>
+          <div class="test-name">Ana Martínez</div>
+          <div class="test-role">Centro de día · Getafe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DONATION ═══ -->
+<section class="donate-sec" id="donaciones">
+  <div data-reveal>
+    <div class="sec-tag">💚 Apoya la misión</div>
+    <h2 class="sec-title">Tu donación cambia vidas</h2>
+    <p class="sec-sub">El servicio es siempre gratuito para las familias. Pero cuidar a los animales y organizarlo todo tiene un coste. Cada euro hace posible más momentos mágicos.</p>
+  </div>
+  <div class="donate-grid" style="margin-top:3rem;">
+    <!-- Impact side -->
+    <div data-reveal="left">
+      <div class="donate-impacts">
+        <div class="impact-card active-impact" data-impact="5" onclick="selectAmount(5)">
+          <div class="impact-amount">€5</div>
+          <div class="impact-desc">
+            <strong>Comida para 3 días</strong>
+            <span>Alimenta a un animal rescatado durante una semana</span>
+          </div>
+        </div>
+        <div class="impact-card" data-impact="15" onclick="selectAmount(15)">
+          <div class="impact-amount">€15</div>
+          <div class="impact-desc">
+            <strong>Una visita terapéutica</strong>
+            <span>Financia un desplazamiento completo al hospital o centro</span>
+          </div>
+        </div>
+        <div class="impact-card" data-impact="30" onclick="selectAmount(30)">
+          <div class="impact-amount">€30</div>
+          <div class="impact-desc">
+            <strong>Revisión veterinaria</strong>
+            <span>Cubre la consulta y vacunas básicas de un animal</span>
+          </div>
+        </div>
+        <div class="impact-card" data-impact="50" onclick="selectAmount(50)">
+          <div class="impact-amount">€50</div>
+          <div class="impact-desc">
+            <strong>Acogida temporal</strong>
+            <span>Un mes de alojamiento, cuidados y atención para un rescatado</span>
+          </div>
+        </div>
+      </div>
+      <!-- Progress -->
+      <div class="donate-progress" style="margin-top:2rem;">
+        <div class="progress-hd">
+          <span class="progress-lbl">Meta del mes</span>
+          <span class="progress-num">1.680 € / 2.400 €</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="prog-fill" style="width:0;"></div>
+        </div>
+        <p class="progress-msg">¡Nos faltan 720 € para cubrir todas las visitas de este mes!</p>
+      </div>
+    </div>
+    <!-- Form side -->
+    <div class="donate-form-card" data-reveal="right">
+      <h3>Haz tu donación ❤️</h3>
+      <p>Seguro, rápido y con impacto directo. Sin intermediarios.</p>
+      <!-- Frequency toggle -->
+      <div class="freq-toggle">
+        <button class="freq-btn active" id="freq-monthly" onclick="setFreq('monthly')">📅 Mensual</button>
+        <button class="freq-btn" id="freq-once" onclick="setFreq('once')">🎁 Una vez</button>
+      </div>
+      <!-- Amounts -->
+      <div class="amounts-grid">
+        <button class="amount-btn selected" data-amt="5" onclick="selectAmountBtn(this,5)">€5</button>
+        <button class="amount-btn" data-amt="15" onclick="selectAmountBtn(this,15)">€15</button>
+        <button class="amount-btn" data-amt="30" onclick="selectAmountBtn(this,30)">€30</button>
+        <button class="amount-btn" data-amt="50" onclick="selectAmountBtn(this,50)">€50</button>
+      </div>
+      <div class="custom-amount-wrap">
+        <span class="custom-symbol">€</span>
+        <input type="number" class="custom-input" id="custom-amt" placeholder="Otra cantidad" min="1" oninput="customAmtChange(this.value)"/>
+      </div>
+      <!-- Hint -->
+      <div class="donation-impact-hint" id="donate-hint">
+        🌿 Con €5 al mes alimentas a un animal rescatado durante toda la semana
+      </div>
+      <!-- Donate btn -->
+      <button class="btn-donate" onclick="submitDonation()">
+        <span id="donate-btn-txt">Donar €5 al mes</span> ❤️
+      </button>
+      <div class="donate-note">
+        🔒 Pago seguro · No guardamos datos bancarios · Cancelable en cualquier momento
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADOPTION ═══ -->
+<section class="adopt-sec" id="adopcion">
+  <div data-reveal>
+    <div class="sec-tag">🏠 Adopción</div>
+    <h2 class="sec-title">¿Quieres darle un hogar definitivo?</h2>
+    <p class="sec-sub">Muchos de nuestros animales buscan una familia para siempre. Cuéntanos sobre ti y demos el siguiente paso juntos.</p>
+  </div>
+  <div class="adopt-grid">
+    <div data-reveal="left">
+      <div class="adopt-steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div><h4>Convive primero</h4><p>Reserva tiempo con el animal antes de adoptar. Así ambos os conocéis sin ninguna presión.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div><h4>Envía tu solicitud</h4><p>Rellena el formulario. Nos tomamos el tiempo necesario para encontrar el encaje perfecto.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div><h4>Visita de seguimiento</h4><p>Pasamos por casa unas semanas después para asegurarnos de que todo va bien.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div><h4>¡Familia para siempre!</h4><p>El animal tiene nuevo hogar y tú tienes un nuevo mejor amigo para toda la vida.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card" data-reveal="right">
+      <h3>Solicitud de adopción 🐾</h3>
+      <form id="adopt-form" onsubmit="submitAdopt(event)">
+        <div class="form-group">
+          <label class="form-lbl">Tu nombre</label>
+          <input type="text" class="form-input" placeholder="María García" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Correo electrónico</label>
+          <input type="email" class="form-input" placeholder="maria@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Teléfono</label>
+          <input type="tel" class="form-input" placeholder="+34 600 000 000"/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Animal que quieres adoptar</label>
+          <select class="form-select" id="adopt-sel">
+            <option value="">Selecciona un animal…</option>
+            <option>Luna – Labrador, 2 años</option>
+            <option>Tobi – Mestizo, 4 años</option>
+            <option>Mochi – Gato persa, 3 años</option>
+            <option>Canela – Beagle, 1 año</option>
+            <option>Oliver – Gato común, 5 años</option>
+            <option>Bruno – Golden Retriever, 3 años</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">¿Por qué quieres adoptarlo?</label>
+          <textarea class="form-ta" placeholder="Cuéntanos sobre tu hogar, rutinas y por qué crees que podéis ser perfectos el uno para el otro…" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Enviar solicitud ✉️</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VOLUNTEER BAND ═══ -->
+<div class="vol-band">
+  <div data-reveal>
+    <h2>¿Quieres ser voluntario? 🙌</h2>
+    <p>Buscamos personas que quieran acompañar a nuestros animales en sus visitas. No hace falta experiencia, solo ganas de dar cariño.</p>
+  </div>
+  <a href="#contacto" class="btn-vol" data-reveal>Quiero ser voluntario →</a>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about-sec" id="nosotros">
+  <div data-reveal>
+    <div class="sec-tag">🌿 Quiénes somos</div>
+    <h2 class="sec-title">Un proyecto de corazón</h2>
+    <p class="sec-sub">Creemos que los animales y las personas se necesitan mutuamente. Por eso construimos puentes entre ellos, totalmente gratis.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card" data-reveal>
+      <div class="about-ic">🐾</div>
+      <h3>Rescate animal</h3>
+      <p>Acogemos animales abandonados o en riesgo y les damos los cuidados que necesitan mientras esperan un hogar.</p>
+    </div>
+    <div class="about-card" data-reveal>
+      <div class="about-ic">🏥</div>
+      <h3>Visitas terapéuticas</h3>
+      <p>Llevamos nuestros animales a hospitales, centros de día y hogares de personas que atraviesan momentos difíciles.</p>
+    </div>
+    <div class="about-card" data-reveal>
+      <div class="about-ic">👶</div>
+      <h3>Apoyo a la infancia</h3>
+      <p>Trabajamos con niños en hospitales pediátricos y centros especiales, donde el impacto emocional de los animales es enorme.</p>
+    </div>
+    <div class="about-card" data-reveal>
+      <div class="about-ic">🏠</div>
+      <h3>Adopciones responsables</h3>
+      <p>Fomentamos la adopción tras la convivencia: así tanto el animal como la familia están seguros del vínculo que han creado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-sec">
+  <div data-reveal style="text-align:center;">
+    <div class="sec-tag" style="margin:0 auto 1rem;">❓ Preguntas frecuentes</div>
+    <h2 class="sec-title" style="margin:0 auto .9rem;">Resolvemos tus dudas</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿De verdad es todo gratuito?
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-a">Sí, completamente. Las convivencias, las visitas a hospitales y centros, y el proceso de adopción no tienen ningún coste para las familias o personas participantes. Nos financiamos a través de donaciones y voluntariado.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Podéis venir a mi casa o al hospital donde está mi familiar?
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-a">Sí. Cubrimos visitas a domicilio, hospitales, residencias, centros de día y colegios especiales en la Comunidad de Madrid. Para otras provincias, contáctanos y valoramos cada caso.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Los animales están vacunados y son seguros?
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-a">Todos nuestros animales pasan por revisiones veterinarias periódicas, están vacunados, desparasitados y tienen un seguimiento de bienestar continuo. Además han sido evaluados por especialistas en comportamiento animal antes de comenzar a hacer visitas.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Cuánto tiempo antes hay que reservar?
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-a">Con 48 horas de antelación es suficiente para la mayoría de casos. En situaciones urgentes (como pacientes hospitalizados), intentamos organizarnos en 24 horas. Contacta con nosotros y hacemos lo posible.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Cómo funciona el proceso de adopción?
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-a">Siempre recomendamos convivir primero con el animal antes de adoptar. Una vez que ambos estáis preparados, envías el formulario de solicitud, hacemos una entrevista y acordamos el proceso de entrega. Después realizamos un seguimiento a los 30 y 90 días para asegurarnos de que todo va bien.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="contacto">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">🐾</div>
+        <em>AMVA</em>
+      </a>
+      <p>Asociación sin ánimo de lucro dedicada a conectar animales rescatados con personas que los necesitan, de forma totalmente gratuita.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul class="f-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#convivencias">Convivencias</a></li>
+        <li><a href="#donaciones">Donar</a></li>
+        <li><a href="#adopcion">Adopción</a></li>
+        <li><a href="#nosotros">Sobre nosotros</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul class="f-links">
+        <li><a href="#">📧 hola@amva.org</a></li>
+        <li><a href="#">📞 +34 910 000 000</a></li>
+        <li><a href="#">📍 Madrid, España</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#">👍 Facebook</a></li>
+      </ul>
+    </div>
+    <div class="newsletter">
+      <h4>Mantente al día</h4>
+      <p>Recibe noticias de nuestros animales y próximas visitas.</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="tu@email.com"/>
+        <button class="btn-newsletter" onclick="subscribeNewsletter()">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AMVA · Asociación sin ánimo de lucro</span>
+    <span>Hecho con ❤️ para animales y personas</span>
+  </div>
+</footer>
+
+<!-- ═══ MODAL ═══ -->
+<div class="overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title" id="modal-ttl">Reservar tiempo</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ FLOATING BTN ═══ -->
+<button class="float-donate" id="float-donate" onclick="document.getElementById('donaciones').scrollIntoView({behavior:'smooth'})">
+  ❤️ Donar
+</button>
+
+<!-- ═══ BACK TO TOP ═══ -->
+<button class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Volver arriba">↑</button>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+/* ── Animals data ── */
+const ANIMALS=[
+  {id:1,name:"Luna",age:"2 años",type:"dog",
+   personality:"Dulce y tranquila",likes:"Pasear, las caricias y dormir al sol",
+   energy:2,kids:true,size:"Grande",mood:"tranquilo",
+   img:"https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&h=280&fit=crop&auto=format",
+   hours:[{d:"Martes",h:"1h reservada"},{d:"Jueves",h:"2h reservadas"}]},
+  {id:2,name:"Tobi",age:"4 años",type:"dog",
+   personality:"Juguetón y curioso",likes:"Las pelotas, correr y hacer amigos",
+   energy:4,kids:true,size:"Mediano",mood:"jugueton",
+   img:"https://images.unsplash.com/photo-1552053831-71594a27632d?w=500&h=280&fit=crop&auto=format",
+   hours:[{d:"Lunes",h:"1h reservada"},{d:"Miércoles",h:"Disponible"}]},
+  {id:3,name:"Mochi",age:"3 años",type:"cat",
+   personality:"Independiente y cariñoso",likes:"Los rascadores, el silencio y el sol",
+   energy:2,kids:false,size:"Pequeño",mood:"tranquilo",
+   img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&h=280&fit=crop&auto=format",
+   hours:[{d:"Jueves",h:"2h reservadas"},{d:"Sábado",h:"1h reservada"}]},
+  {id:4,name:"Canela",age:"1 año",type:"dog",
+   personality:"Activa y muy sociable",likes:"Explorar, olfatear y conocer personas",
+   energy:5,kids:true,size:"Mediano",mood:"jugueton",
+   img:"https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=500&h=280&fit=crop&auto=format",
+   hours:[{d:"Martes",h:"Disponible"},{d:"Viernes",h:"1h reservada"}]},
+  {id:5,name:"Oliver",age:"5 años",type:"cat",
+   personality:"Tranquilo y muy cariñoso",likes:"Los libros, las faldas calientes y ronronear",
+   energy:1,kids:true,size:"Pequeño",mood:"tranquilo",
+   img:"https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=500&h=280&fit=crop&auto=format",
+   hours:[{d:"Lunes",h:"2h reservadas"},{d:"Miércoles",h:"1h reservada"}]},
+  {id:6,name:"Bruno",age:"3 años",type:"dog",
+   personality:"Noble y protector",likes:"Los niños, los paseos largos y el agua",
+   energy:3,kids:true,size:"Grande",mood:"jugueton",
+   img:"https://images.unsplash.com/photo-1560807707-8cc77767d783?w=500&h=280&fit=crop&auto=format",
+   hours:[{d:"Miércoles",h:"Disponible"},{d:"Domingo",h:"1h reservada"}]}
+];
+
+/* ── Render animals ── */
+function renderAnimals(filter='all'){
+  const grid=document.getElementById('animals-grid');
+  const list=ANIMALS.filter(a=>{
+    if(filter==='all')return true;
+    if(filter==='dog')return a.type==='dog';
+    if(filter==='cat')return a.type==='cat';
+    if(filter==='tranquilo')return a.mood==='tranquilo';
+    if(filter==='jugueton')return a.mood==='jugueton';
+    if(filter==='kids')return a.kids;
+    return true;
+  });
+  grid.innerHTML=list.map(a=>{
+    const dots=[1,2,3,4,5].map(i=>`<div class="dot ${i<=a.energy?'on':''}"></div>`).join('');
+    const hours=a.hours.map(h=>`
+      <div class="hour-row">
+        <span class="hour-day">${h.d}</span>
+        <span class="hour-tag ${h.h==='Disponible'?'avail':''}">${h.h}</span>
+      </div>`).join('');
+    return `
+    <div class="animal-card">
+      <div class="card-img-wrap">
+        <img src="${a.img}" class="card-img" alt="${a.name}" loading="lazy"/>
+        <div class="card-available">✅ Disponible</div>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <div class="card-name">${a.name}</div>
+            <div class="card-age">${a.age}</div>
+          </div>
+          <span class="type-badge ${a.type==='dog'?'badge-dog':'badge-cat'}">${a.type==='dog'?'🐶 Perro':'🐱 Gato'}</span>
+        </div>
+        <div class="card-traits">
+          <span class="trait">😊 ${a.personality}</span>
+          <span class="trait">📏 ${a.size}</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="info-lbl">Le gusta</div>
+            <div class="info-val" style="font-size:.79rem;font-weight:500;">${a.likes}</div>
+          </div>
+          <div>
+            <div class="info-lbl">Energía</div>
+            <div class="energy-dots">${dots}</div>
+          </div>
+          <div>
+            <div class="info-lbl">Con niños</div>
+            <div class="${a.kids?'kids-yes':'kids-no'}">${a.kids?'✅ Le encantan':'⚠️ Mejor sin'}</div>
+          </div>
+        </div>
+        <div class="hours-box">
+          <div class="hours-ttl">🕐 Horas contigo</div>
+          ${hours}
+          <button class="btn-add" onclick="openReserve(${a.id})">+ Añadir más horas</button>
+        </div>
+        <div class="card-actions">
+          <button class="btn-res" onclick="openReserve(${a.id})">📅 Reservar tiempo</button>
+          <button class="btn-ado" onclick="toAdopt('${a.name}')">🏠 Solicitar adopción</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── Filters ── */
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    renderAnimals(this.dataset.f);
+  });
+});
+
+/* ── Reserve modal ── */
+function openReserve(id){
+  const a=ANIMALS.find(x=>x.id===id);
+  document.getElementById('modal-ttl').textContent=`Reservar tiempo con ${a.name} 🐾`;
+  document.getElementById('modal-body').innerHTML=`
+    <p style="color:var(--text-med);margin-bottom:1.4rem;font-size:.91rem;line-height:1.65;">
+      Elige cuándo quieres venir. Totalmente gratuito — solo necesitamos saber cuándo 🌿
+    </p>
+    <div class="form-group">
+      <label class="form-lbl">Día de la semana</label>
+      <select class="form-select">
+        <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+        <option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-lbl">Duración</label>
+      <select class="form-select">
+        <option>1 hora</option><option>2 horas</option><option>3 horas</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-lbl">Tu nombre</label>
+      <input type="text" class="form-input" placeholder="¿Cómo te llamas?"/>
+    </div>
+    <div class="form-group">
+      <label class="form-lbl">Teléfono de contacto</label>
+      <input type="tel" class="form-input" placeholder="+34 600 000 000"/>
+    </div>
+    <button class="btn-submit" style="background:var(--green);box-shadow:0 4px 16px rgba(93,155,107,.35);"
+            onclick="confirmReserve('${a.name}')">
+      Confirmar reserva ✓
+    </button>`;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+document.getElementById('modal-overlay').addEventListener('click',e=>{
+  if(e.target.id==='modal-overlay')closeModal();
+});
+function confirmReserve(name){closeModal();toast(`¡Reserva confirmada con ${name}! Te llamaremos pronto 🐾`);}
+
+/* ── Adopt helpers ── */
+function toAdopt(name){
+  document.getElementById('adopcion').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    const sel=document.getElementById('adopt-sel');
+    const opt=[...sel.options].find(o=>o.text.startsWith(name));
+    if(opt)sel.value=opt.value;
+  },650);
+}
+function submitAdopt(e){
+  e.preventDefault();
+  toast('¡Solicitud enviada! Te contactaremos en 48 h 🏠❤️');
+  e.target.reset();
+}
+
+/* ── Donation logic ── */
+const IMPACTS={
+  5:'🌿 Con €5 al mes alimentas a un animal rescatado durante toda la semana',
+  15:'🏥 Con €15 financias una visita terapéutica completa a un hospital o centro',
+  30:'💉 Con €30 cubres la revisión veterinaria y vacunas básicas de un animal',
+  50:'🏠 Con €50 financias un mes completo de acogida temporal para un rescatado'
+};
+let currentAmt=5,currentFreq='monthly';
+function selectAmountBtn(btn,amt){
+  document.querySelectorAll('.amount-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('custom-amt').value='';
+  selectAmount(amt);
+}
+function customAmtChange(val){
+  document.querySelectorAll('.amount-btn').forEach(b=>b.classList.remove('selected'));
+  if(val&&+val>0)selectAmount(+val,true);
+}
+function selectAmount(amt,custom=false){
+  currentAmt=amt;
+  /* sync impact cards */
+  document.querySelectorAll('.impact-card').forEach(c=>{
+    c.classList.toggle('active-impact',+c.dataset.impact===amt);
+  });
+  /* hint */
+  const hint=document.getElementById('donate-hint');
+  const freq=currentFreq==='monthly'?'al mes':'una vez';
+  if(IMPACTS[amt]){
+    hint.textContent=IMPACTS[amt].replace('al mes',freq);
+  } else {
+    hint.textContent=`💚 Con €${amt} ${freq} ayudas directamente a nuestros animales`;
+  }
+  /* button */
+  document.getElementById('donate-btn-txt').textContent=
+    `Donar €${amt} ${currentFreq==='monthly'?'al mes':''}`.trim();
+}
+function setFreq(freq){
+  currentFreq=freq;
+  document.getElementById('freq-monthly').classList.toggle('active',freq==='monthly');
+  document.getElementById('freq-once').classList.toggle('active',freq==='once');
+  selectAmount(currentAmt);
+}
+function submitDonation(){
+  toast(`¡Gracias! Tu donación de €${currentAmt} ${currentFreq==='monthly'?'mensuales':'única'} va a marcar la diferencia ❤️`);
+}
+function subscribeNewsletter(){toast('¡Apuntado! Recibirás nuestras noticias pronto 🌿');}
+
+/* ── FAQ accordion ── */
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+/* ── Mobile nav ── */
+document.getElementById('hamburger').addEventListener('click',function(e){
+  e.stopPropagation();
+  this.classList.toggle('open');
+  document.getElementById('nav-mobile').classList.toggle('open');
+});
+document.addEventListener('click',function(e){
+  const nav=document.getElementById('nav-mobile');
+  const ham=document.getElementById('hamburger');
+  if(nav.classList.contains('open')&&!nav.contains(e.target)&&!ham.contains(e.target)){
+    closeMobile();
+  }
+});
+function closeMobile(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('nav-mobile').classList.remove('open');
+}
+
+/* ── Scroll events ── */
+let countersRun=false;
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  /* nav shadow */
+  document.getElementById('main-nav').classList.toggle('scrolled',y>20);
+  /* float buttons */
+  document.getElementById('float-donate').classList.toggle('visible',y>400);
+  document.getElementById('back-top').classList.toggle('visible',y>600);
+  /* counter animation (once) */
+  if(!countersRun&&y>100){
+    countersRun=true;
+    animateCounters();
+    /* progress bar */
+    setTimeout(()=>{
+      document.getElementById('prog-fill').style.width='70%';
+    },400);
+  }
+});
+
+/* ── Counter animation ── */
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=+el.dataset.count;
+    const suffix=el.textContent.includes('+')?' +':'';
+    let current=0;
+    const step=Math.ceil(target/60);
+    const timer=setInterval(()=>{
+      current=Math.min(current+step,target);
+      el.textContent=current.toLocaleString('es-ES')+(el.dataset.count==='840'?' +':'');
+      if(current>=target)clearInterval(timer);
+    },25);
+  });
+}
+
+/* ── Scroll reveal ── */
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('revealed');
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>revealObs.observe(el));
+
+/* ── Smooth scroll for links ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+/* ── Toast ── */
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),4000);
+}
+
+/* ── Init ── */
+renderAnimals();
+/* trigger counters if already scrolled or near top */
+setTimeout(()=>{if(!countersRun&&window.scrollY<100){countersRun=true;animateCounters();document.getElementById('prog-fill').style.width='70%';}},800);
+</script>
+</body>
+</html>
